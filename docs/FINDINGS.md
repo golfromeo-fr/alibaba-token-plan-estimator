@@ -68,6 +68,50 @@ works and would lower them). Uncached = all input at the fresh rate.
 On a Lite plan (20,000 credits/month), that's roughly **22,000 cached flash turns per
 month**, or ~710 cached qwen4-max turns, or ~640 cached qwen3.8-max turns at night.
 
+## What 10,000 credits are worth at official API prices
+
+Because we measured credits-per-token *and* know the official list prices, every credit
+has an implied API value: **implied $/credit = official price ÷ measured rate**. Input
+and output give the same factor per model to three decimals, which is itself evidence
+that the plan resells list prices through one per-model multiplier.
+
+**API cost of 10,000 credits** (i.e. what the same tokens would cost at list prices,
+peak rates):
+
+| Model | 10k credits of output | 10k credits of input | Night output | Night input |
+|---|---:|---:|---:|---:|
+| qwen3.8-flash | $16.92 | $18.25 | $42.31 | $45.62 |
+| deepseek-v4.1-flash (1017/1214) | $14.59 | $14.58 | $29.19 | $29.17 |
+| deepseek-v4-pro-0813 | $14.27 | $14.27 | $28.55 | $28.55 |
+| glm-5.3 / glm-5.4 | $15.30 | $17.03 | = day | = day |
+| qwen4-max | $13.76 | $13.76 | = day | = day |
+| qwen3.8-max | $16.67 | $16.67 | $41.67 | $41.68 |
+
+10,000 credits cost **$3.00 at face value** on Lite ($6 / 20,000), so the effective
+discount versus pay-as-you-go API is **4.6–5.9× by day and up to ~14× by night** (Qwen
+models).
+
+Reading the table:
+
+- **The night window doubles the value of credits on discounted models** — one night
+  credit buys 2.5× (Qwen) or 2× (DeepSeek) the tokens a day credit buys, so the same
+  10,000 credits are worth up to $45 of API money at night.
+- **DeepSeek's night ×0.5 mirrors the API's own off-peak** (the API also charges half
+  for DeepSeek at night), so compared against *off-peak* API prices, DeepSeek night
+  credits are worth the same as day credits. Qwen's ×0.4 is the standout: the API has
+  no Qwen off-peak at all, so night credits on Qwen models are worth more than at any
+  API time.
+- **The value depends on which model burns the credits**: $13.76 (qwen4-max) to $18.25
+  (flash input) per 10,000 by day.
+- **VAT**: the $6 plan price excludes VAT; with 20% French VAT the face value of 10,000
+  credits is $3.60, trimming each multiple by 1.2×.
+- **Bigger Personal tiers** lower the face value per credit slightly (Essential
+  $10/45k, Standard $18/80k, Pro $43/200k ≈ $0.000215–0.000225 per credit), so the same
+  API values represent a somewhat larger multiple. The measured credits-per-token rates
+  themselves are plan-size independent — this table scales linearly to any plan.
+- **Team Edition** was not measured; its seat-based structure may account credits
+  differently.
+
 ## The night window: how we know it's Singapore time
 
 The plan documents "22:00–08:00 (UTC+8)" but never says whose 22:00. We bracketed both
