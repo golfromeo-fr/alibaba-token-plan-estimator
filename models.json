@@ -1,0 +1,36 @@
+{
+  "_comment": "Rigorous triage of the official Token Plan Personal catalog (text/LLM models only; docs: alibabacloud.com/help/en/model-studio/token-plan-personal-overview). Probing = newest generation per family. night_discount = fraction of day cost per docs (22:00-08:00 UTC+8 = 15:00-01:00 CET); null = none documented.",
+  "models": [
+    { "id": "qwen4-max", "family": "qwen", "night_discount": null, "note": "flagship; qwen4-max-preview alias routes here at identical billing - already measured via alias" },
+    { "id": "qwen3.8-max", "family": "qwen", "night_discount": 0.4 },
+    { "id": "qwen3.8-flash", "family": "qwen", "night_discount": 0.4 },
+    { "id": "deepseek-v4.1-flash-1214", "family": "deepseek", "night_discount": 0.5, "note": "newest DeepSeek flash build (1214 > 1017 > 0731)" },
+    { "id": "deepseek-v4.1-flash-1017", "family": "deepseek", "night_discount": 0.5, "note": "previous flash build, still pinned in the user's provider config" },
+    { "id": "deepseek-v4-pro-0813", "family": "deepseek", "night_discount": 0.5, "note": "newest DeepSeek pro build; plain deepseek-v4-pro is its alias" },
+    { "id": "glm-5.4", "family": "glm", "night_discount": null, "note": "newest Zhipu GLM (visual-capable)" },
+    { "id": "glm-5.3", "family": "glm", "night_discount": null, "note": "current model in user's provider config" }
+  ],
+  "_not_probing": [
+    { "id": "auto", "family": "alibaba", "note": "router model: cost depends on routed model + task difficulty" },
+    { "id": "qwen4-max-preview", "family": "qwen", "note": "retired alias routed to qwen4-max at identical billing" },
+    { "id": "qwen3.7-max", "family": "qwen", "note": "older generation" },
+    { "id": "qwen3.7-plus", "family": "qwen", "note": "older generation" },
+    { "id": "qwen3.6-flash", "family": "qwen", "note": "older generation" },
+    { "id": "deepseek-v4.1-flash", "family": "deepseek", "note": "ambiguous alias across builds" },
+    { "id": "deepseek-v4-pro", "family": "deepseek", "note": "alias of deepseek-v4-pro-0813" },
+    { "id": "deepseek-v4-flash-0731", "family": "deepseek", "note": "older generation" },
+    { "id": "glm-5.2", "family": "glm", "note": "older generation" },
+    { "id": "decision-model", "family": "alibaba", "note": "domain router, per-call credits" },
+    { "id": "qwen-image-3.0-pro", "family": "qwen", "note": "non-LLM: image" },
+    { "id": "qwen-audio-3.0-tts-plus", "family": "qwen", "note": "non-LLM: TTS" },
+    { "id": "qwen-audio-3.0-realtime-plus", "family": "qwen", "note": "non-LLM: realtime voice" },
+    { "id": "qwen-audio-3.0-asr-flash", "family": "qwen", "note": "non-LLM: ASR" },
+    { "id": "wan2.7-image", "family": "wan", "note": "non-LLM: image" },
+    { "id": "wan2.7-image-pro", "family": "wan", "note": "non-LLM: image" },
+    { "id": "wan3.0-video", "family": "wan", "note": "non-LLM: video, async settlement" },
+    { "id": "happyhorse-1.1-i2v", "family": "happyhorse", "note": "non-LLM: video" },
+    { "id": "happyhorse-1.1-t2v", "family": "happyhorse", "note": "non-LLM: video" },
+    { "id": "happyhorse-1.1-r2v", "family": "happyhorse", "note": "non-LLM: video" },
+    { "id": "happywan", "family": "happyhorse", "note": "non-LLM: video" }
+  ]
+}

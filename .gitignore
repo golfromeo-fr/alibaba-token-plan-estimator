@@ -1,0 +1,11 @@
+*.pyc
+__pycache__/
+.venv/
+venv/
+.DS_Store
+*.tmp
+results/cron.log
+results/crontab.before-*
+build_sheet.py
+.~lock.*
+results/quota_snapshots.json

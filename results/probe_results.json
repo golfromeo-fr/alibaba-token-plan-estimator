@@ -1,0 +1,1532 @@
+[
+  {
+    "ts": "2026-12-16T09:46:30+08:00",
+    "model": "qwen3.8-flash",
+    "window": "day",
+    "status": "free_tier_not_plan",
+    "plan_credits": 20000,
+    "pct_before": 0.012857482653425002,
+    "pct_after": 0.012857482653425002,
+    "n_calls": 12,
+    "prompt_tokens": 600,
+    "completion_tokens": 4713,
+    "total_tokens": 5313,
+    "reasoning_seen": false,
+    "attribution": "waiting for ledger catch-up",
+    "note": "ran with ordinary bl key; billed free tier, not the plan"
+  },
+  {
+    "ts": "2026-12-16T10:13:47+08:00",
+    "model": "auto",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.012858114779925,
+    "pct_after": 0.012921292897425,
+    "n_calls": 4,
+    "prompt_tokens": 344,
+    "completion_tokens": 3200,
+    "total_tokens": 3544,
+    "credits_burned": 1.263562349999997,
+    "credits_per_call": 0.31589058749999926,
+    "credits_per_1m_total_tokens": 356.5356518058682,
+    "credits_per_1m_output_tokens": 394.8632343749991,
+    "credits_per_1m_input_tokens": 3673.146366279061,
+    "avg_tokens_per_call": 886.0,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2",
+    "protocol": 1
+  },
+  {
+    "ts": "2026-12-16T10:14:53+08:00",
+    "model": "qwen4-max",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.012942352269924998,
+    "pct_after": 0.013279480344925,
+    "n_calls": 4,
+    "prompt_tokens": 188,
+    "completion_tokens": 2703,
+    "total_tokens": 2891,
+    "credits_burned": 6.742561500000035,
+    "credits_per_call": 1.6856403750000089,
+    "credits_per_1m_total_tokens": 2332.259252853696,
+    "credits_per_1m_output_tokens": 2494.4733629300904,
+    "credits_per_1m_input_tokens": 35864.688829787425,
+    "avg_tokens_per_call": 722.75,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2",
+    "protocol": 1,
+    "exclude_from_report": true
+  },
+  {
+    "ts": "2026-12-16T10:16:33+08:00",
+    "model": "qwen3.8-max",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.013394746194925,
+    "pct_after": 0.013842145629925,
+    "n_calls": 4,
+    "prompt_tokens": 344,
+    "completion_tokens": 3200,
+    "total_tokens": 3544,
+    "credits_burned": 8.947988699999978,
+    "credits_per_call": 2.2369971749999946,
+    "credits_per_1m_total_tokens": 2524.827511286676,
+    "credits_per_1m_output_tokens": 2796.2464687499933,
+    "credits_per_1m_input_tokens": 26011.59505813947,
+    "avg_tokens_per_call": 886.0,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T10:17:38+08:00",
+    "model": "qwen3.8-flash",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.013991278774924999,
+    "pct_after": 0.014025664202824998,
+    "n_calls": 4,
+    "prompt_tokens": 344,
+    "completion_tokens": 3200,
+    "total_tokens": 3544,
+    "credits_burned": 0.6877085579999955,
+    "credits_per_call": 0.17192713949999888,
+    "credits_per_1m_total_tokens": 194.04869018058565,
+    "credits_per_1m_output_tokens": 214.9089243749986,
+    "credits_per_1m_input_tokens": 1999.1527848837081,
+    "avg_tokens_per_call": 886.0,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T10:18:27+08:00",
+    "model": "deepseek-v4.1-flash-1017",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.014037126012125001,
+    "pct_after": 0.014111416542724999,
+    "n_calls": 4,
+    "prompt_tokens": 208,
+    "completion_tokens": 2314,
+    "total_tokens": 2522,
+    "credits_burned": 1.485810611999948,
+    "credits_per_call": 0.371452652999987,
+    "credits_per_1m_total_tokens": 589.139814432969,
+    "credits_per_1m_output_tokens": 642.0962022471685,
+    "credits_per_1m_input_tokens": 7143.32024999975,
+    "avg_tokens_per_call": 630.5,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T10:20:09+08:00",
+    "model": "deepseek-v4-pro-0813",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.014134398539424999,
+    "pct_after": 0.014415705664224999,
+    "n_calls": 4,
+    "prompt_tokens": 472,
+    "completion_tokens": 2288,
+    "total_tokens": 2760,
+    "credits_burned": 5.626142495999999,
+    "credits_per_call": 1.4065356239999998,
+    "credits_per_1m_total_tokens": 2038.457426086956,
+    "credits_per_1m_output_tokens": 2458.978363636363,
+    "credits_per_1m_input_tokens": 11919.793423728812,
+    "avg_tokens_per_call": 690.0,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T10:21:25+08:00",
+    "model": "glm-5.3",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.014473594638625,
+    "pct_after": 0.014823120062875,
+    "n_calls": 4,
+    "prompt_tokens": 140,
+    "completion_tokens": 3200,
+    "total_tokens": 3340,
+    "credits_burned": 6.990508485000026,
+    "credits_per_call": 1.7476271212500065,
+    "credits_per_1m_total_tokens": 2092.966612275457,
+    "credits_per_1m_output_tokens": 2184.533901562508,
+    "credits_per_1m_input_tokens": 49932.2034642859,
+    "avg_tokens_per_call": 835.0,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T10:25:48+08:00",
+    "model": "deepseek-v4.1-flash-1214",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.014939628537625,
+    "pct_after": 0.015039901757424999,
+    "n_calls": 4,
+    "prompt_tokens": 208,
+    "completion_tokens": 3013,
+    "total_tokens": 3221,
+    "credits_burned": 2.005464395999981,
+    "credits_per_call": 0.5013660989999953,
+    "credits_per_1m_total_tokens": 622.621669046874,
+    "credits_per_1m_output_tokens": 665.6038486558185,
+    "credits_per_1m_input_tokens": 9641.65574999991,
+    "avg_tokens_per_call": 805.25,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T10:27:24+08:00",
+    "model": "glm-5.4",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.015065638248074999,
+    "pct_after": 0.015415421575575,
+    "n_calls": 4,
+    "prompt_tokens": 140,
+    "completion_tokens": 3200,
+    "total_tokens": 3340,
+    "credits_burned": 6.995666550000008,
+    "credits_per_call": 1.748916637500002,
+    "credits_per_1m_total_tokens": 2094.510943113775,
+    "credits_per_1m_output_tokens": 2186.145796875003,
+    "credits_per_1m_input_tokens": 49969.046785714345,
+    "avg_tokens_per_call": 835.0,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T10:54:35+08:00",
+    "model": "qwen3.8-flash",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.015532016018075,
+    "pct_after": 0.015554939636675,
+    "n_calls": 3,
+    "prompt_tokens": 258,
+    "completion_tokens": 2074,
+    "total_tokens": 2332,
+    "credits_burned": 0.4584723719999739,
+    "credits_per_call": 0.15282412399999132,
+    "credits_per_1m_total_tokens": 196.60050257288762,
+    "credits_per_1m_output_tokens": 221.0570742526393,
+    "credits_per_1m_input_tokens": 1777.0246976743174,
+    "avg_tokens_per_call": 777.3333333333334,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T10:55:25+08:00",
+    "model": "deepseek-v4.1-flash-1214",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.015561874707774998,
+    "pct_after": 0.015628723520975,
+    "n_calls": 3,
+    "prompt_tokens": 156,
+    "completion_tokens": 2316,
+    "total_tokens": 2472,
+    "credits_burned": 1.3369762640000338,
+    "credits_per_call": 0.4456587546666779,
+    "credits_per_1m_total_tokens": 540.8480032362596,
+    "credits_per_1m_output_tokens": 577.2781796200492,
+    "credits_per_1m_input_tokens": 8570.360666666884,
+    "avg_tokens_per_call": 824.0,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T18:56:02+08:00",
+    "model": "qwen3.8-flash",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.015658694532175,
+    "pct_after": 0.015681618150775,
+    "n_calls": 3,
+    "prompt_tokens": 258,
+    "completion_tokens": 2400,
+    "total_tokens": 2658,
+    "credits_burned": 0.4584723720000433,
+    "credits_per_call": 0.15282412400001444,
+    "credits_per_1m_total_tokens": 172.48772460498245,
+    "credits_per_1m_output_tokens": 191.03015500001806,
+    "credits_per_1m_input_tokens": 1777.0246976745866,
+    "avg_tokens_per_call": 886.0,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T18:56:41+08:00",
+    "model": "deepseek-v4.1-flash-1214",
+    "window": "day",
+    "status": "ok",
+    "plan_credits": 20000,
+    "pct_before": 0.015693079960075,
+    "pct_after": 0.015744635165075,
+    "n_calls": 3,
+    "prompt_tokens": 156,
+    "completion_tokens": 2028,
+    "total_tokens": 2184,
+    "credits_burned": 1.0311040999999577,
+    "credits_per_call": 0.3437013666666526,
+    "credits_per_1m_total_tokens": 472.1172619047425,
+    "credits_per_1m_output_tokens": 508.43397435895355,
+    "credits_per_1m_input_tokens": 6609.641666666395,
+    "avg_tokens_per_call": 728.0,
+    "protocol": 1,
+    "exclude_from_report": true,
+    "note": "v1 protocol: read the ledger ~1 s after each call, before the last call's cost posted (the ledger lags ~7 s), so credits_burned and every rate derived from it are roughly 25-33% low; superseded by protocol 2"
+  },
+  {
+    "ts": "2026-12-16T19:20:23+08:00",
+    "model": "qwen3.8-flash",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.5374681919999985,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:18:37+08:00",
+        "window": "day",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "credits": 0.11519314999999808,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:19:07+08:00",
+        "window": "day",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "credits": 0.11519314999999808,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T19:19:35+08:00",
+        "window": "day",
+        "in": 2756,
+        "out": 3,
+        "cache_read": 0,
+        "credits": 0.22724129799998882,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-16T19:19:57+08:00",
+        "window": "day",
+        "in": 708,
+        "out": 3,
+        "cache_read": 2048,
+        "credits": 0.07984059400001353,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 0.0,
+      "p_in": 82.15099999999615,
+      "p_out": 277.7139999999957,
+      "p_cache": 10.178000000007948
+    }
+  },
+  {
+    "ts": "2026-12-16T19:25:16+08:00",
+    "model": "qwen3.8-flash",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.5336892459999881,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:23:24+08:00",
+        "window": "day",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "credits": 0.11519314999999808,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:23:50+08:00",
+        "window": "day",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "credits": 0.11519314999999808,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T19:24:23+08:00",
+        "window": "day",
+        "in": 2733,
+        "out": 3,
+        "cache_read": 0,
+        "credits": 0.22535182499998363,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-16T19:24:50+08:00",
+        "window": "day",
+        "in": 685,
+        "out": 3,
+        "cache_read": 2048,
+        "credits": 0.07795112100000834,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 0.0,
+      "p_in": 82.15099999999393,
+      "p_out": 277.71399999999596,
+      "p_cache": 10.178000000006115
+    }
+  },
+  {
+    "ts": "2026-12-16T19:27:26+08:00",
+    "model": "deepseek-v4.1-flash-1214",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 1.0914872660000574,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:25:37+08:00",
+        "window": "day",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "credits": 0.33444980700000904,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:26:05+08:00",
+        "window": "day",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "credits": 0.33444980700000904,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T19:26:33+08:00",
+        "window": "day",
+        "in": 1896,
+        "out": 2,
+        "cache_read": 0,
+        "credits": 0.39172940999997186,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-16T19:26:59+08:00",
+        "window": "day",
+        "in": 104,
+        "out": 2,
+        "cache_read": 1792,
+        "credits": 0.030858242000067482,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 0.0,
+      "p_in": 205.74099999998563,
+      "p_out": 822.2370000000236,
+      "p_cache": 4.362000000038463
+    }
+  },
+  {
+    "ts": "2026-12-16T19:29:20+08:00",
+    "model": "glm-5.3",
+    "window": "day",
+    "status": "call_failed",
+    "error": "plan chat failed (HTTP 400): {\"request_id\":\"0e54e1d9-bd36-9233-85fe-098f8014f927\",\"code\":\"InvalidParameter\",\"message\":\"The value of the enable_thinking parameter is restricted to True.\"}",
+    "plan_credits": 20000
+  },
+  {
+    "ts": "2026-12-16T19:29:40+08:00",
+    "model": "glm-5.4",
+    "window": "day",
+    "status": "call_failed",
+    "error": "plan chat failed (HTTP 400): {\"request_id\":\"1d023632-cb84-9f16-a7db-0c3e6023e383\",\"code\":\"InvalidParameter\",\"message\":\"The value of the enable_thinking parameter is restricted to True.\"}",
+    "plan_credits": 20000
+  },
+  {
+    "ts": "2026-12-16T19:31:00+08:00",
+    "model": "deepseek-v4-pro-0813",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 2.3174084639999286,
+    "n_calls": 2,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:30:00+08:00",
+        "window": "day",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "credits": 1.1346608879999471,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T19:30:32+08:00",
+        "window": "day",
+        "in": 1276,
+        "out": 1,
+        "cache_read": 0,
+        "credits": 1.1827475759999817,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "p_in": 924.7439999999856,
+      "p_out": 2774.2319999998685
+    }
+  },
+  {
+    "ts": "2026-12-16T19:32:16+08:00",
+    "model": "qwen4-max",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 3.3423825000000047,
+    "n_calls": 2,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:31:19+08:00",
+        "window": "day",
+        "in": 48,
+        "out": 400,
+        "cache_read": 0,
+        "credits": 1.3609440000000168,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T19:31:49+08:00",
+        "window": "day",
+        "in": 1805,
+        "out": 4,
+        "cache_read": 0,
+        "credits": 1.981438499999988,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "p_in": 1090.4999999999943,
+      "p_out": 3271.5000000000427
+    }
+  },
+  {
+    "ts": "2026-12-16T19:33:32+08:00",
+    "model": "qwen3.8-max",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 3.6601200310000523,
+    "n_calls": 2,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:32:36+08:00",
+        "window": "day",
+        "in": 37,
+        "out": 400,
+        "cache_read": 0,
+        "credits": 1.4841341499999965,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T19:33:07+08:00",
+        "window": "day",
+        "in": 1805,
+        "out": 3,
+        "cache_read": 0,
+        "credits": 2.175985881000056,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "p_in": 1199.5500000000281,
+      "p_out": 3599.3769999999886
+    }
+  },
+  {
+    "ts": "2026-12-16T19:37:00+08:00",
+    "model": "deepseek-v4.1-flash-1017",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.596150905000023,
+    "n_calls": 2,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:36:05+08:00",
+        "window": "day",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.33444980700000904,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T19:36:33+08:00",
+        "window": "day",
+        "in": 1264,
+        "out": 2,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.26170109800001395,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "p_in": 205.7410000000103,
+      "p_out": 822.2370000000219
+    }
+  },
+  {
+    "ts": "2026-12-16T19:38:17+08:00",
+    "model": "glm-5.3",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 2.4744448260000107,
+    "n_calls": 2,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:37:19+08:00",
+        "window": "day",
+        "in": 35,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": true,
+        "credits": 1.1794738949999495,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T19:37:49+08:00",
+        "window": "day",
+        "in": 1407,
+        "out": 48,
+        "cache_read": 0,
+        "thinking": true,
+        "credits": 1.2949709310000612,
+        "stop": "max_tokens",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "p_in": 822.2370000000494,
+      "p_out": 2876.7389999998695
+    }
+  },
+  {
+    "ts": "2026-12-16T19:39:41+08:00",
+    "model": "glm-5.4",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 2.376083180000016,
+    "n_calls": 2,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T19:38:38+08:00",
+        "window": "day",
+        "in": 35,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": true,
+        "credits": 1.1803208499999718,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T19:39:13+08:00",
+        "window": "day",
+        "in": 1403,
+        "out": 15,
+        "cache_read": 0,
+        "thinking": true,
+        "credits": 1.1957623300000442,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "p_in": 821.5100000000332,
+      "p_out": 2878.9199999999264
+    }
+  },
+  {
+    "ts": "2026-12-16T21:32:26+08:00",
+    "model": "qwen3.8-flash",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.5373038899999377,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T21:30:24+08:00",
+        "window": "day",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.11519314999999808,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-16T21:30:51+08:00",
+        "window": "day",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.11519314999992869,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T21:31:23+08:00",
+        "window": "day",
+        "in": 2755,
+        "out": 3,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.22715914700002782,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-16T21:31:55+08:00",
+        "window": "day",
+        "in": 707,
+        "out": 3,
+        "cache_read": 2048,
+        "thinking": false,
+        "credits": 0.07975844299998314,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 6.023703582990337e-11,
+      "p_in": 82.1510000000103,
+      "p_out": 277.7139999999072,
+      "p_cache": 10.177999999988351
+    }
+  },
+  {
+    "ts": "2026-12-16T21:34:40+08:00",
+    "model": "deepseek-v4.1-flash-1214",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 1.089429855999982,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T21:32:47+08:00",
+        "window": "day",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.33444980700000904,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-16T21:33:16+08:00",
+        "window": "day",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.33444980700000904,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T21:33:43+08:00",
+        "window": "day",
+        "in": 1891,
+        "out": 2,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.3907007050000383,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-16T21:34:12+08:00",
+        "window": "day",
+        "in": 99,
+        "out": 2,
+        "cache_read": 1792,
+        "thinking": false,
+        "credits": 0.029829536999925743,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 0.0,
+      "p_in": 205.7410000000206,
+      "p_out": 822.2370000000212,
+      "p_cache": 4.361999999957401
+    }
+  },
+  {
+    "ts": "2026-12-16T23:02:19+08:00",
+    "model": "qwen3.8-flash",
+    "window": "night",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.21518443920003072,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T23:00:22+08:00",
+        "window": "night",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.04607725999999923,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-16T23:00:55+08:00",
+        "window": "night",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.04607726000006862,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T23:01:27+08:00",
+        "window": "night",
+        "in": 2759,
+        "out": 3,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.09099510039994874,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-16T23:01:52+08:00",
+        "window": "night",
+        "in": 711,
+        "out": 3,
+        "cache_read": 2048,
+        "thinking": false,
+        "credits": 0.03203481880001413,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 1.505925895745997e-10,
+      "p_in": 32.86039999998144,
+      "p_out": 111.08560000008714,
+      "p_cache": 4.071200000013213
+    }
+  },
+  {
+    "ts": "2026-12-16T23:04:32+08:00",
+    "model": "deepseek-v4.1-flash-1214",
+    "window": "night",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.5444997359999731,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-16T23:02:40+08:00",
+        "window": "night",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.16706968900000174,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-16T23:03:11+08:00",
+        "window": "night",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.16706968900007113,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-16T23:03:41+08:00",
+        "window": "night",
+        "in": 1895,
+        "out": 2,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.19507227499993007,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-16T23:04:09+08:00",
+        "window": "night",
+        "in": 103,
+        "out": 2,
+        "cache_read": 1792,
+        "thinking": false,
+        "credits": 0.015288082999970198,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 4.153293123030663e-11,
+      "p_in": 102.50699999996262,
+      "p_out": 410.7550000000936,
+      "p_cache": 2.1809999999854135
+    }
+  },
+  {
+    "ts": "2026-12-17T07:02:17+08:00",
+    "model": "qwen3.8-flash",
+    "window": "night",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.21354141920004732,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-17T07:00:22+08:00",
+        "window": "night",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.04607725999999923,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-17T07:00:54+08:00",
+        "window": "night",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.04607725999999923,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-17T07:01:23+08:00",
+        "window": "night",
+        "in": 2734,
+        "out": 3,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.09017359040006112,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-17T07:01:51+08:00",
+        "window": "night",
+        "in": 686,
+        "out": 3,
+        "cache_read": 2048,
+        "thinking": false,
+        "credits": 0.031213308799987738,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 0.0,
+      "p_in": 32.86040000002238,
+      "p_out": 111.08559999999528,
+      "p_cache": 4.071199999986521
+    }
+  },
+  {
+    "ts": "2026-12-17T07:04:25+08:00",
+    "model": "deepseek-v4.1-flash-1214",
+    "window": "night",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.5449097639999984,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-17T07:02:36+08:00",
+        "window": "night",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.16706968900000174,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-17T07:03:04+08:00",
+        "window": "night",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.16706968900000174,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-17T07:03:31+08:00",
+        "window": "night",
+        "in": 1897,
+        "out": 2,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.19527728900001207,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-17T07:03:58+08:00",
+        "window": "night",
+        "in": 105,
+        "out": 2,
+        "cache_read": 1792,
+        "thinking": false,
+        "credits": 0.015493096999982803,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 0.0,
+      "p_in": 102.50700000000785,
+      "p_out": 410.75500000000386,
+      "p_cache": 2.180999999989939
+    }
+  },
+  {
+    "ts": "2026-12-17T07:52:11+08:00",
+    "model": "qwen3.8-flash",
+    "window": "night",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.2142643479999956,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-17T07:50:20+08:00",
+        "window": "night",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.04607725999999923,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-17T07:50:50+08:00",
+        "window": "night",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.04607725999999923,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-17T07:51:19+08:00",
+        "window": "night",
+        "in": 2745,
+        "out": 3,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.09053505480000057,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-17T07:51:45+08:00",
+        "window": "night",
+        "in": 697,
+        "out": 3,
+        "cache_read": 2048,
+        "thinking": false,
+        "credits": 0.031574773199996575,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 0.0,
+      "p_in": 32.86040000000032,
+      "p_out": 111.08559999999805,
+      "p_cache": 4.071199999998222
+    }
+  },
+  {
+    "ts": "2026-12-17T07:54:20+08:00",
+    "model": "deepseek-v4.1-flash-1214",
+    "window": "night",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.5424495959999859,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-17T07:52:31+08:00",
+        "window": "night",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.16706968900000174,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-17T07:52:59+08:00",
+        "window": "night",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.16706968900000174,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-17T07:53:26+08:00",
+        "window": "night",
+        "in": 1885,
+        "out": 2,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.19404720500000583,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-17T07:53:53+08:00",
+        "window": "night",
+        "in": 93,
+        "out": 2,
+        "cache_read": 1792,
+        "thinking": false,
+        "credits": 0.014263012999976565,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 0.0,
+      "p_in": 102.50700000000374,
+      "p_out": 410.75500000000415,
+      "p_cache": 2.1809999999867244
+    }
+  },
+  {
+    "ts": "2026-12-17T08:12:09+08:00",
+    "model": "qwen3.8-flash",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.5376324939999899,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-17T08:10:21+08:00",
+        "window": "day",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.11519314999999808,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-17T08:10:51+08:00",
+        "window": "day",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.11519314999999808,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-17T08:11:20+08:00",
+        "window": "day",
+        "in": 2757,
+        "out": 3,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.22732344900001922,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-17T08:11:42+08:00",
+        "window": "day",
+        "in": 709,
+        "out": 3,
+        "cache_read": 2048,
+        "thinking": false,
+        "credits": 0.07992274499997454,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 0.0,
+      "p_in": 82.15100000000724,
+      "p_out": 277.71399999999426,
+      "p_cache": 10.177999999985069
+    }
+  },
+  {
+    "ts": "2026-12-17T08:14:12+08:00",
+    "model": "deepseek-v4.1-flash-1214",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 1.090664302000055,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-17T08:12:29+08:00",
+        "window": "day",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.3344498070000784,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-17T08:12:57+08:00",
+        "window": "day",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.33444980699993965,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-17T08:13:25+08:00",
+        "window": "day",
+        "in": 1894,
+        "out": 2,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.39131792800004006,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-17T08:13:51+08:00",
+        "window": "day",
+        "in": 102,
+        "out": 2,
+        "cache_read": 1792,
+        "thinking": false,
+        "credits": 0.03044675999999691,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 4.149438127142971e-11,
+      "p_in": 205.7410000000206,
+      "p_out": 822.2370000000212,
+      "p_cache": 4.361999999997081
+    }
+  },
+  {
+    "ts": "2026-12-17T08:32:14+08:00",
+    "model": "qwen3.8-flash",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.5384540039999469,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-17T08:30:22+08:00",
+        "window": "day",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.11519314999999808,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-17T08:30:51+08:00",
+        "window": "day",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.11519314999992869,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-17T08:31:21+08:00",
+        "window": "day",
+        "in": 2762,
+        "out": 3,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.22773420400003241,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-17T08:31:47+08:00",
+        "window": "day",
+        "in": 714,
+        "out": 3,
+        "cache_read": 2048,
+        "thinking": false,
+        "credits": 0.08033349999998773,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 6.023703582990337e-11,
+      "p_in": 82.15100000001169,
+      "p_out": 277.713999999907,
+      "p_cache": 10.177999999990073
+    }
+  },
+  {
+    "ts": "2026-12-17T08:34:17+08:00",
+    "model": "deepseek-v4.1-flash-1214",
+    "window": "day",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 1.0849035539999692,
+    "n_calls": 4,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-17T08:32:34+08:00",
+        "window": "day",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.33444980700000904,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "out",
+        "ts": "2026-12-17T08:33:02+08:00",
+        "window": "day",
+        "in": 27,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.33444980700000904,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-17T08:33:30+08:00",
+        "window": "day",
+        "in": 1880,
+        "out": 2,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.3884375539999624,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-17T08:33:57+08:00",
+        "window": "day",
+        "in": 88,
+        "out": 2,
+        "cache_read": 1792,
+        "thinking": false,
+        "credits": 0.02756638599998862,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "out_spread_pct": 0.0,
+      "p_in": 205.74099999997946,
+      "p_out": 822.237000000024,
+      "p_cache": 4.361999999994629
+    }
+  }
+]
