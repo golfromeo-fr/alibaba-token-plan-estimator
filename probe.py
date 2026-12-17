@@ -131,9 +131,19 @@ def bl_json(args, key, timeout=180):
 
 
 def quota_pct_used():
-    """Return the used fraction (0-1) of the monthly plan quota."""
-    data = bl_json(["usage", "token-plan"], "per1MonthPercentage", timeout=60)
-    return float(data["per1MonthPercentage"])
+    """Return the used fraction (0-1) of the monthly plan quota.
+
+    bl renews its OAuth credentials itself, but the first call after they expire
+    fails outright; give it a moment and try again before giving up.
+    """
+    for attempt in range(3):
+        try:
+            data = bl_json(["usage", "token-plan"], "per1MonthPercentage", timeout=60)
+            return float(data["per1MonthPercentage"])
+        except RuntimeError:
+            if attempt == 2:
+                raise
+            time.sleep(4)
 
 
 def ledger_settle(stable_s, max_wait=120.0, poll_s=2.0):
@@ -242,10 +252,15 @@ def probe_model(model_id, plan_credits, budget_left, args):
                      its prompt cache is billed at a third, lower rate
     """
     print(f"\n=== {model_id} [{window_name()} window] ===")
-    pct, stable = ledger_settle(args.settle)
+    window = window_name()
+    pct, stable = ledger_settle(args.idle)
     if not stable:
-        print("  ! ledger kept moving before the first call: other plan usage "
-              "is live, deltas may be polluted")
+        print("  ! ledger kept moving: the plan is in use elsewhere, so no calls "
+              "were made for this model")
+        return {"ts": now_iso(), "model": model_id, "window": window, "status": "busy",
+                "protocol": 2, "plan_credits": plan_credits, "credits_burned": 0.0,
+                "n_calls": 0, "calls": [], "rates": {}}
+    ref = reference_rates(model_id, window)
 
     fresh = synth_input(time.time_ns(), args.in_items)
     plan = [("out", OUT_PROMPT, OUT_TOKENS)] * args.replicates
@@ -279,12 +294,19 @@ def probe_model(model_id, plan_credits, budget_left, args):
             "credits": credits,
             "stop": stop,
             "stable": stable,
+            "suspect": looks_polluted(usage, credits, ref),
         }
         calls.append(call)
         cached = f" (+{call['cache_read']} cached)" if call["cache_read"] else ""
+        if call["suspect"]:
+            note = "  (SUSPECT: other plan usage landed in this reading)"
+        elif not stable:
+            note = "  (ledger still moving)"
+        else:
+            note = ""
         print(f"  {shape:<9}: in={call['in']}{cached} out={call['out']} stop={stop}"
               f"{' thinking' if thinking else ''} "
-              f"-> {credits:.5f} credits" + ("" if stable else "  (ledger still moving)"))
+              f"-> {credits:.5f} credits{note}")
         if spent > budget_left:
             status = "budget_stop"
             break
@@ -311,6 +333,56 @@ def probe_model(model_id, plan_credits, budget_left, args):
     }
 
 
+def measured_rates(model, window):
+    """Median rates of this model's earlier sessions in exactly this window."""
+    acc = {}
+    for e in load_results():
+        if (e.get("protocol") != 2 or e.get("model") != model
+                or e.get("window") != window or not e.get("rates")):
+            continue
+        for k in ("p_in", "p_out", "p_cache"):
+            if k in e["rates"]:
+                acc.setdefault(k, []).append(e["rates"][k])
+    return {k: statistics.median(v) for k, v in acc.items()} or None
+
+
+def reference_rates(model, window):
+    """This model's rates from earlier sessions, to sanity-check a new call.
+
+    Falls back to the other window's sessions scaled by the plan's documented
+    night multiplier. None if the model has never been measured.
+    """
+    rates = measured_rates(model, window)
+    if rates:
+        return rates
+    other = measured_rates(model, "night" if window == "day" else "day")
+    if not other:
+        return None
+    disc = next((m.get("night_discount")
+                 for m in json.loads(MODELS_FILE.read_text())["models"] if m["id"] == model),
+                None) or 1.0
+    scale = disc if window == "night" else 1 / disc
+    return {k: v * scale for k, v in other.items()}
+
+
+def looks_polluted(usage, credits, ref):
+    """True if a call cost far from what this model's earlier rates predict.
+
+    Plan usage by anyone else during the call lands in the same ledger delta. A
+    cost outside a third to double the prediction is treated as polluted. Calls
+    with a token class that has no earlier measurement cannot be judged.
+    """
+    if not ref:
+        return False
+    tokens = {"p_in": usage.get("input_tokens", 0),
+              "p_cache": usage.get("cache_read_input_tokens", 0),
+              "p_out": usage.get("output_tokens", 0)}
+    if any(n and k not in ref for k, n in tokens.items()):
+        return False
+    predicted = sum(ref[k] * n for k, n in tokens.items() if n) / 1e6
+    return not predicted / 3 <= credits <= predicted * 2
+
+
 def solve_rates(calls):
     """Credit rates per 1M tokens from a session's settled calls.
 
@@ -318,11 +390,12 @@ def solve_rates(calls):
     between replicates is reported). An 'in_fresh' call is input-dominated and
     adds the second equation for the input rate. If an 'in_repeat' call reports
     cached tokens, what is left of its cost after the fresh input and output is
-    the cached-input rate.
+    the cached-input rate. Calls flagged as polluted are left out.
     """
     def settled(shape):
         return [c for c in calls
-                if c["shape"] == shape and c["stable"] and c["credits"] > 0]
+                if c["shape"] == shape and c["stable"] and c["credits"] > 0
+                and not c.get("suspect")]
 
     rates = {}
     out = settled("out")
@@ -515,6 +588,9 @@ def main():
     p.add_argument("--settle", type=float, default=14.0,
                    help="seconds the ledger must stand still around a call "
                         "(default: 14; a cost posts ~7 s after its call)")
+    p.add_argument("--idle", type=float, default=30.0,
+                   help="seconds the ledger must stand still before a model's first "
+                        "call (default: 30; the plan must not be in use elsewhere)")
 
     p = sub.add_parser("report", help="aggregate results into a rate table")
     p.add_argument("--plan-tier", choices=sorted(PLAN_TIERS), default="lite")

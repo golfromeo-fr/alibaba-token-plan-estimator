@@ -15,26 +15,34 @@ behaviours Alibaba doesn't document. **Read the full report:
 
 ## Headline numbers
 
-Credits per 1M tokens, day rates (night ×0.4 on Qwen, ×0.5 on DeepSeek v4 between
-15:00–01:00 CET — verified on the account, not just the docs):
+Credits per 1M tokens, day rates. Cached input is measured on three models († = the
+public API's cache-hit ratio applied to the measured input rate). Night = 15:00–01:00
+CET, ×0.4 on Qwen 3.8 and ×0.5 on DeepSeek v4, verified on the account.
 
-| Model | Output | Input | Cached input | rel |
+| Model | Output | Input | Cached input | rel (output) |
 |---|---:|---:|---:|---:|
 | qwen3.8-flash | **277.7** | 82.2 | 10.2 | 1.00× |
 | deepseek-v4.1-flash-1017 / -1214 | 822.2 | 205.7 | 4.4 | 2.96× |
-| deepseek-v4-pro-0813 | 2,774.2 | 924.7 | – | 9.99× |
-| glm-5.3 / glm-5.4 ¹ | 2,877 | 822 | – | 10.4× |
-| qwen4-max | 3,271.5 | 1,090.5 | – | 11.78× |
-| qwen3.8-max | 3,599.4 | 1,199.6 | – | 12.96× |
+| deepseek-v4-pro-0813 | 2,774.2 | 924.7 | 92.5 † | 9.99× |
+| glm-5.3 / glm-5.4 ¹ | 2,877 | 822 | 164 † | 10.4× |
+| qwen4-max | 3,271.5 | 1,090.5 | 54.5 | 11.78× |
+| qwen3.8-max | 3,599.4 | 1,199.6 | 150 † | 12.96× |
 
 ¹ GLM cannot switch thinking off on this gateway; its output rate includes thinking
 tokens.
 
-Other findings: one credit ≈ **$0.0015 of official list price** (~5× face value);
-billing is **deterministic** to the last digit; the gateway **caches prompts** in fixed
-blocks; **billing follows the key type** (ordinary `sk-` keys bill the free tier first,
-only `sk-sp-` keys bill the plan); the ledger posts each call's cost **~7 s after the
-call**, which biased our first pass 25–33% low.
+**Real traffic is almost all input.** In ~3,400 real coding-agent calls, 91% of tokens
+were cache reads and 0.3% output. On that mix a call costs 2.5 credits on
+qwen3.8-flash, 3.6 on deepseek-v4.1-flash, 23 on qwen4-max and 37 on qwen3.8-max, and
+10,000 credits are worth $13.76–18.27 of public API calls by day (up to $45.69 at
+night). `estimate.py` computes this for your own mix, plan size and budget.
+
+Other findings: the plan applies **one exchange rate per model to every token class**
+(one credit ≈ $0.0015 of list price, ~5× face value); billing is **deterministic** to
+the last digit; the gateway **caches prompts** in fixed blocks; **billing follows the
+key type** (ordinary `sk-` keys bill the free tier first, only `sk-sp-` keys bill the
+plan); the ledger posts each call's cost **~7 s after the call**, which biased our
+first pass 25–33% low.
 
 ## How it works
 
@@ -59,9 +67,10 @@ bl auth login --oauth --console-site international
 export ALIBABA_TOKEN_PLAN_API_KEY=sk-sp-...       # or ~/.qwen/settings.json env block
 
 python3 probe.py probe --models qwen3.8-flash,deepseek-v4.1-flash-1214 \
-    --plan-credits 20000 --budget-credits 6       # ~2 credits, ~5 min
+    --plan-credits 20000 --budget-credits 6       # ~2 credits, ~5 min; plan must be idle
 python3 probe.py report                           # markdown rate table
-python3 probe.py report --usd --json
+python3 estimate.py                               # real agent mix -> API $ per 10,000 credits
+python3 estimate.py --fresh 20000 --cached 0 --out 2000 --credits 45000 --plan-tier essential
 ```
 
 Every measurement is timestamped in UTC+8 and local time with its pricing window; day
@@ -72,11 +81,13 @@ after one day).
 
 ## Files
 
-- [`probe.py`](probe.py) — the whole tool (standard library only)
+- [`probe.py`](probe.py) — the measurement tool (standard library only)
+- [`estimate.py`](estimate.py) — a token mix → plan credits and public-API dollars
 - [`models.json`](models.json) — probe candidates + documented night discounts
+- [`prices.json`](prices.json) — public API list prices, cache ratios, off-peak
 - [`docs/FINDINGS.md`](docs/FINDINGS.md) — **the readable report**
 - [`results/token-plan-costs.xlsx`](results/token-plan-costs.xlsx) — workbook: day/night
-  cost reference + official prices + benchmark scores
+  cost reference, an editable Workload sheet, official prices + benchmark scores
 - `results/REPORT.md` — generated rate table; `results/probe_results.json` — raw data
 
 ## Caveats

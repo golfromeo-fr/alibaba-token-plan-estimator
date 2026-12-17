@@ -1,13 +1,13 @@
 # Alibaba Token Plan - measured credit rates
 
-_Generated 2026-12-17T08:34:17+08:00 - tier lite (20,000 credits / $6) - credits per 1M tokens, median over sessions - night window 22:00-08:00 UTC+8 (15:00-01:00 CET)_
+_Generated 2026-12-18T06:41:13+08:00 - tier lite (20,000 credits / $6) - credits per 1M tokens, median over sessions - night window 22:00-08:00 UTC+8 (15:00-01:00 CET)_
 
 ## Rates by window
 
 | Model | Window | sessions | thinking | Output | Input | Cached input | rel (output, day) |
 |---|---|---:|---|---:|---:|---:|---:|
 | qwen3.8-flash | day | 5 | off | 277.7 | 82.2 | 10.2 | 1.00 |
-| qwen3.8-flash | night | 3 | off | 111.1 | 32.9 | 4.1 | - |
+| qwen3.8-flash | night | 4 | off | 111.1 | 32.9 | 4.1 | - |
 | deepseek-v4.1-flash-1017 | day | 1 | off | 822.2 | 205.7 | - | 2.96 |
 | deepseek-v4.1-flash-1214 | day | 4 | off | 822.2 | 205.7 | 4.4 | 2.96 |
 | deepseek-v4.1-flash-1214 | night | 3 | off | 410.8 | 102.5 | 2.2 | - |
@@ -15,6 +15,7 @@ _Generated 2026-12-17T08:34:17+08:00 - tier lite (20,000 credits / $6) - credits
 | glm-5.3 | day | 1 | on | 2,876.7 | 822.2 | - | 10.36 |
 | glm-5.4 | day | 1 | on | 2,878.9 | 821.5 | - | 10.37 |
 | qwen4-max | day | 1 | off | 3,271.5 | 1,090.5 | - | 11.78 |
+| qwen4-max | night | 2 | off | 3,271.5 | 1,090.5 | 54.5 | - |
 | qwen3.8-max | day | 1 | off | 3,599.4 | 1,199.6 | - | 12.96 |
 
 ## Night vs day
@@ -23,6 +24,7 @@ _Generated 2026-12-17T08:34:17+08:00 - tier lite (20,000 credits / $6) - credits
 |---|---:|---:|---:|---:|---:|---:|---:|
 | qwen3.8-flash | 277.7 | 111.1 | 0.40 | 40% of day | 82.2 | 32.9 | 0.40 |
 | deepseek-v4.1-flash-1214 | 822.2 | 410.8 | 0.50 | 50% of day | 205.7 | 102.5 | 0.50 |
+| qwen4-max | 3,271.5 | 3,271.5 | 1.00 | none | 1,090.5 | 1,090.5 | 1.00 |
 
 ## Sessions
 
@@ -49,3 +51,6 @@ _Generated 2026-12-17T08:34:17+08:00 - tier lite (20,000 credits / $6) - credits
 | 12-17 08:14 | 12-17 01:14 | deepseek-v4.1-flash-1214 | day | 822.2 | 205.7 | 4.4 | 0.0% | ok |
 | 12-17 08:32 | 12-17 01:32 | qwen3.8-flash | day | 277.7 | 82.2 | 10.2 | 0.0% | ok |
 | 12-17 08:34 | 12-17 01:34 | deepseek-v4.1-flash-1214 | day | 822.2 | 205.7 | 4.4 | 0.0% | ok |
+| 12-18 06:25 | 12-17 23:25 | qwen3.8-flash | night | 111.1 | 32.9 | 4.1 | -% | ok |
+| 12-18 06:29 | 12-17 23:29 | qwen4-max | night | 3,271.5 | 1,090.5 | 54.5 | -% | ok |
+| 12-18 06:37 | 12-17 23:37 | qwen4-max | night | 3,271.5 | 1,090.5 | 54.5 | -% | ok |

@@ -1,116 +1,146 @@
 # What one Alibaba Token Plan credit really buys — measured, not guessed
 
-*Independent measurements on a live Token Plan (Personal Edition, Lite, Singapore region),
-December 2026. All numbers come from this repo's `probe.py` reading the plan's own quota
-ledger around controlled calls. Data: [`results/`](../results/). Prices and windows were
-current on 2026-12-17; Alibaba changes these without much notice.*
+*Independent measurements on a live Token Plan (Personal Edition, Lite, Singapore
+region), December 2026. All plan numbers come from this repo's `probe.py` reading the
+plan's own quota ledger around controlled calls. Data: [`results/`](../results/).
+Prices and windows were current on 2026-12-17; Alibaba changes these without much
+notice.*
 
 ## TL;DR
 
 - **Credits are opaque**: the API exposes only a full-precision *percentage* of your
   monthly quota — no per-model price list, no absolute credits. We measured the missing
-  table ourselves: credits burned per call, from the ledger's own deltas.
-- **One credit ≈ $0.0015 of official list price** (~5× its $6-per-20,000 face value),
-  and the factor is consistent across models — the plan effectively resells list prices
-  at a deep, uniform-ish discount.
+  table: credits per 1M tokens, per model, per token class (fresh input, cached input,
+  output), day and night.
+- **The plan is list price through a per-model exchange rate.** For every token class
+  and every model measured, one credit is worth **$0.0014–0.0018 of public API list
+  price**, about 5× its $6-per-20,000 face value on Lite.
+- **Real usage is almost all input.** Across ~3,400 real coding-agent calls, 91% of
+  tokens were cache reads, 9% fresh input and 0.3% output. On that mix a call costs
+  2.5 credits on qwen3.8-flash and 37 on qwen3.8-max; output is only 4–11% of the bill.
+- **10,000 credits are worth $13.76–18.27 of public API calls by day**, and up to
+  $45.69 at night — see [what 10,000 credits are worth](#what-10000-credits-are-worth-at-public-api-prices).
 - **Night really is cheaper, and the clock is Singapore's, not yours**: 22:00–08:00
   UTC+8 = **15:00–01:00 CET**. Verified at both boundaries by watching the cost rise
-  exactly at 01:00 CET. Qwen models: ×0.40. DeepSeek v4: ×0.50. GLM/qwen4-max: no
-  discount.
-- **Savings hierarchy**: prompt caching (×~0.12 of fresh input) > night window (×0.4–0.5)
-  > model choice (13× spread).
+  exactly at 01:00 CET. Qwen 3.8 models: ×0.40. DeepSeek v4: ×0.50. GLM and qwen4-max:
+  no discount.
+- **Savings hierarchy**: prompt caching (cached tokens cost 2–20% of fresh input,
+  depending on the model) > night window (×0.4–0.5) > model choice.
 - **Billing is deterministic**: two identical calls cost the same credit to the last
   digit. The ledger posts each call's cost as one lump sum ~7 s after it returns.
 
 ## The measured price table
 
-Credits per 1M tokens through the Token Plan gateway (Anthropic protocol), thinking off
-(except GLM, which only accepts thinking-on). "Cached input" = tokens the gateway served
-from its prompt cache on a repeated prompt. Day = 08:00–22:00 UTC+8, night = 22:00–08:00
-UTC+8. Night values marked *measured* come from runs inside the verified window; others
-are projections (day × documented discount) and matched measurement within 0.3% where
-checked.
+Credits per 1M tokens through the Token Plan gateway (Anthropic protocol), thinking
+off (except GLM, which only accepts thinking-on). "Cached input" = tokens the gateway
+served from its prompt cache on a repeated prompt. Day = 08:00–22:00 UTC+8, night =
+22:00–08:00 UTC+8.
 
-| Model | Output (day) | Input (day) | Cached input (day) | rel | Night output | Night input |
-|---|---:|---:|---:|---:|---:|---:|
-| qwen3.8-flash | **277.7** | 82.2 | 10.2 | 1.00× | 111.1 *(measured)* | 32.9 *(measured)* |
-| deepseek-v4.1-flash-1017 | 822.2 | 205.7 | – | 2.96× | 411.1 *(projected)* | 102.9 *(projected)* |
-| deepseek-v4.1-flash-1214 | 822.2 | 205.7 | 4.4 | 2.96× | 410.8 *(measured)* | 102.5 *(measured)* |
-| deepseek-v4-pro-0813 | 2,774.2 | 924.7 | – | 9.99× | 1,387.1 *(projected)* | 462.4 *(projected)* |
-| glm-5.3 ¹ | 2,876.7 | 822.2 | – | 10.36× | = day (no discount) | = day |
-| glm-5.4 ¹ | 2,878.9 | 821.5 | – | 10.37× | = day | = day |
-| qwen4-max | 3,271.5 | 1,090.5 | – | 11.78× | = day | = day |
-| qwen3.8-max | 3,599.4 | 1,199.6 | – | 12.96× | 1,439.8 *(projected)* | 479.8 *(projected)* |
-
-¹ GLM cannot run thinking-off on this gateway (HTTP 400 "enable_thinking ... restricted
-to True"), so its output rate includes thinking tokens.
-
-**Same model, different builds**: deepseek-v4.1-flash-1017 and -1214 cost *identically*
-— build upgrades within a family are currently free.
-
-## What a typical coding-agent turn costs
-
-Assume one agent turn: 20,000 input tokens (18,000 of them cached — the normal situation
-once a session warms up) + 2,000 output tokens. Values in plan credits; "×0.4/×0.5" is
-the night multiplier:
-
-| Model | Cached day | Cached night | Uncached day | Uncached night |
+| Model | Output (day) | Input (day) | Cached input (day) | rel (output) |
 |---|---:|---:|---:|---:|
-| qwen3.8-flash | 0.90 | 0.36 | 2.20 | 0.88 |
-| deepseek-v4.1-flash-1214 | 2.14 | 1.07 | 5.76 | 2.88 |
-| glm-5.3 | 22.2 ² | 22.2 | 22.2 | 22.2 |
-| qwen4-max | 28.4 ² | 28.4 | 28.4 | 28.4 |
-| qwen3.8-max | 31.2 ² | 12.5 | 31.2 | 12.5 |
+| qwen3.8-flash | **277.7** | 82.2 | 10.2 (12.4% of input) | 1.00× |
+| deepseek-v4.1-flash-1017 | 822.2 | 205.7 | 4.1 † (2%) | 2.96× |
+| deepseek-v4.1-flash-1214 | 822.2 | 205.7 | 4.4 (2.1%) | 2.96× |
+| deepseek-v4-pro-0813 | 2,774.2 | 924.7 | 92.5 † (10%) | 9.99× |
+| glm-5.3 ¹ | 2,876.7 | 822.2 | 164.4 † (20%) | 10.36× |
+| glm-5.4 ¹ | 2,878.9 | 821.5 | 164.3 † (20%) | 10.37× |
+| qwen4-max | 3,271.5 | 1,090.5 | 54.5 (5.0%) | 11.78× |
+| qwen3.8-max | 3,599.4 | 1,199.6 | 150.0 † (12.5%) | 12.96× |
 
-² Cache not measured for these models (0 for now — treat as upper bound; caching likely
-works and would lower them). Uncached = all input at the fresh rate.
+† Cached rate not yet measured on the plan: the public API's published cache-hit
+ratio applied to the measured input rate. Where it *has* been measured (flash,
+deepseek-v4.1-flash-1214, qwen4-max) the plan matches the public ratio to within a
+tenth of a percent.
+¹ GLM cannot run thinking-off on this gateway (HTTP 400 "enable_thinking ...
+restricted to True"), so its output rate includes thinking tokens.
 
-On a Lite plan (20,000 credits/month), that's roughly **22,000 cached flash turns per
-month**, or ~710 cached qwen4-max turns, or ~640 cached qwen3.8-max turns at night.
+**Night rates** (same order): qwen3.8-flash 111.1 / 32.9 / 4.1; deepseek-v4.1-flash
+410.8 / 102.5 / 2.2 (measured, both builds priced alike); deepseek-v4-pro-0813
+1,387.1 / 462.4 and qwen3.8-max 1,439.8 / 479.8 (documented multiplier, not yet
+measured); qwen4-max = day (measured); GLM = day (no documented discount, not yet
+measured).
 
-## What 10,000 credits are worth at official API prices
+## What a real workload costs
 
-Because we measured credits-per-token *and* know the official list prices, every credit
-has an implied API value: **implied $/credit = official price ÷ measured rate**. Input
-and output give the same factor per model to three decimals, which is itself evidence
-that the plan resells list prices through one per-model multiplier.
+The first version of this report priced "10,000 credits of output". Nobody spends
+credits that way. Real agent traffic is dominated by context that is re-sent every
+turn and mostly served from cache. We took the mix from ~3,400 real coding-agent
+calls (opencode, 83 sessions, several models):
 
-**API cost of 10,000 credits** (i.e. what the same tokens would cost at list prices,
-peak rates):
+| Per call | Tokens | Share of tokens |
+|---|---:|---:|
+| Fresh input | 12,688 | 8.8% |
+| Cached input | 131,075 | 90.9% |
+| Output, reasoning included | 484 | 0.3% |
 
-| Model | 10k credits of output | 10k credits of input | Night output | Night input |
-|---|---:|---:|---:|---:|
-| qwen3.8-flash | $16.92 | $18.25 | $42.31 | $45.62 |
-| deepseek-v4.1-flash (1017/1214) | $14.59 | $14.58 | $29.19 | $29.17 |
-| deepseek-v4-pro-0813 | $14.27 | $14.27 | $28.55 | $28.55 |
-| glm-5.3 / glm-5.4 | $15.30 | $17.03 | = day | = day |
-| qwen4-max | $13.76 | $13.76 | = day | = day |
-| qwen3.8-max | $16.67 | $16.67 | $41.67 | $41.68 |
+What one such call costs on the plan, and where the credits go:
 
-10,000 credits cost **$3.00 at face value** on Lite ($6 / 20,000), so the effective
-discount versus pay-as-you-go API is **4.6–5.9× by day and up to ~14× by night** (Qwen
-models).
+| Model | Day | Night | Fresh / cached / output share of the bill | Calls per 20,000 credits (day / night) |
+|---|---:|---:|---|---|
+| qwen3.8-flash | **2.51** | **1.00** | 42% / 53% / 5% | 7,970 / 20,000 |
+| deepseek-v4.1-flash-1017 | 3.55 | 1.77 | 74% / 15% / 11% | 5,630 / 11,300 |
+| deepseek-v4.1-flash-1214 | 3.58 | 1.79 | 73% / 16% / 11% | 5,590 / 11,170 |
+| qwen4-max | 22.57 | 22.57 | 61% / 32% / 7% | 890 / 890 |
+| deepseek-v4-pro-0813 † | 25.20 | 12.60 | 47% / 48% / 5% | 790 / 1,590 |
+| glm-5.3 / glm-5.4 † | 33.36 | 33.36 | 31% / 65% / 4% | 600 / 600 |
+| qwen3.8-max † | 36.62 | 14.65 | 42% / 54% / 5% | 550 / 1,370 |
 
-Reading the table:
+This reorders the models compared with the output-only view:
 
-- **The night window doubles the value of credits on discounted models** — one night
-  credit buys 2.5× (Qwen) or 2× (DeepSeek) the tokens a day credit buys, so the same
-  10,000 credits are worth up to $45 of API money at night.
-- **DeepSeek's night ×0.5 mirrors the API's own off-peak** (the API also charges half
-  for DeepSeek at night), so compared against *off-peak* API prices, DeepSeek night
-  credits are worth the same as day credits. Qwen's ×0.4 is the standout: the API has
-  no Qwen off-peak at all, so night credits on Qwen models are worth more than at any
-  API time.
-- **The value depends on which model burns the credits**: $13.76 (qwen4-max) to $18.25
-  (flash input) per 10,000 by day.
-- **VAT**: the $6 plan price excludes VAT; with 20% French VAT the face value of 10,000
-  credits is $3.60, trimming each multiple by 1.2×.
-- **Bigger Personal tiers** lower the face value per credit slightly (Essential
-  $10/45k, Standard $18/80k, Pro $43/200k ≈ $0.000215–0.000225 per credit), so the same
-  API values represent a somewhat larger multiple. The measured credits-per-token rates
-  themselves are plan-size independent — this table scales linearly to any plan.
-- **Team Edition** was not measured; its seat-based structure may account credits
-  differently.
+- **deepseek-v4.1-flash is only 1.4× flash** on real traffic (2.96× on output):
+  its cached tokens cost 2% of fresh input, the lowest of any model here.
+- **qwen4-max drops below deepseek-v4-pro** (9.0× vs 10.0× flash) because its cache
+  ratio is 5% against DeepSeek Pro's 10%.
+- **GLM is the poorest value** on real traffic (13.3× flash): a high cache ratio (20%)
+  on a mid-priced input, and no night discount.
+- **The order flips at night**: qwen3.8-max falls to 14.65 credits, below qwen4-max
+  (22.57), which has no discount.
+- Output is 4–11% of the bill everywhere. Picking a model by output price is picking
+  by the least important number.
+
+A cold first call (143,763 fresh input tokens, nothing cached yet) costs 11.9
+credits on qwen3.8-flash, 30.0 on deepseek-v4.1-flash, 134 on deepseek-v4-pro-0813,
+about 120 on GLM, 158 on qwen4-max and 174 on qwen3.8-max. That is between 3.6 (GLM)
+and 8.4 (deepseek-v4.1-flash) warm calls' worth, so caching pays off within a session
+but short sessions are expensive.
+
+## What 10,000 credits are worth at public API prices
+
+With the real mix above, here is what 10,000 credits buy if the same tokens were
+bought at Alibaba Cloud Model Studio **public list prices** (Singapore, International
+scope; peak by day, off-peak at night where the public API has it):
+
+| Model | API $ per 10,000 credits — day | — night | × face value (day) |
+|---|---:|---:|---:|
+| qwen3.8-flash | $18.27 | **$45.69** | 6.1× |
+| deepseek-v4.1-flash-1017 † | $14.58 | $14.58 | 4.9× |
+| deepseek-v4.1-flash-1214 | $14.45 | $14.49 | 4.8× |
+| deepseek-v4-pro-0813 † | $14.27 | $14.27 | 4.8× |
+| glm-5.3 / glm-5.4 † | $16.95 | $16.95 | 5.7× |
+| qwen4-max | $13.76 | $13.76 | 4.6× |
+| qwen3.8-max † | $16.67 | **$41.68** | 5.6× |
+
+10,000 credits cost **$3.00 at face value** on Lite ($6 / 20,000, VAT excluded).
+
+How to read it:
+
+- **The value barely depends on the mix** ($13.76–18.27 by day). The plan applies one
+  exchange rate per model to fresh input, cached input and output alike, so a credit
+  is worth about the same whatever it is spent on. What the mix changes is how many
+  credits a call *costs* — see the table above.
+- **Night doubles the value of a credit on discounted models**, because the same work
+  burns 40–50% fewer credits while the public API's Qwen prices do not drop at night.
+- **DeepSeek is the exception**: the public API halves DeepSeek prices at night too,
+  so its credits are worth the same in both windows.
+- **VAT**: with 20% French VAT the face value of 10,000 credits is $3.60; divide every
+  multiple by 1.2.
+- **Larger tiers**: credits per token do not depend on plan size, so the credits
+  columns scale to any quota. Bigger Personal tiers cost less per credit (Essential
+  $10/45k, Standard $18/80k, Pro $43/200k ≈ $0.000215–0.000225), which raises the
+  multiple. Team Edition was not measured.
+
+Compute your own mix, plan size or budget with `estimate.py` — see
+[Reproduce it](#reproduce-it).
 
 ## The night window: how we know it's Singapore time
 
@@ -128,20 +158,20 @@ calls each time):
 
 Under a Europe-time window, 16:04 CET would be mid-afternoon (full price) and 01:10 CET
 still night (discounted). We observed the opposite at both points. The window follows
-**UTC+8**: cheap hours in France are 15:00–01:00, i.e. your afternoon and evening —
-Alibaba selling its Chinese nighttime idle capacity (classic peak-load pricing) to
-Europe at a discount.
+**UTC+8**: cheap hours in France are 15:00–01:00, your afternoon and evening. It is
+classic peak-load pricing: Alibaba's fleet is busiest in its home market's working day
+and sells the idle night for less. The discount is a flat multiplier on every token
+class, verified on flash (40.0% of day on output, input and cached input) and
+deepseek-v4.1-flash-1214 (49.8–50.0%).
 
 ## The three levers, ranked
 
-1. **Prompt caching** — cached input billed at ~12% of fresh input (qwen3.8-flash) and
-   ~2% (deepseek-v4.1-flash-1214). The gateway caches in fixed blocks (2,048 tokens on
-   Qwen, 1,792 on DeepSeek); prompts under the block size are not cached.
-2. **Night window** — ×0.4 / ×0.5 on discounted models, applied to input, output and
-   cached tokens alike.
-3. **Model choice** — 13× spread from flash to qwen3.8-max; qwen3.8-max is the worst
-   value (most expensive *and* weaker than qwen4-max on public coding benchmarks), and
-   qwen4-max is ~8% cheaper than qwen3.8-max.
+1. **Prompt caching.** Cached input costs 2% (DeepSeek flash), 5% (qwen4-max), 12.5%
+   (Qwen 3.8), 10% (DeepSeek Pro) or 20% (GLM) of fresh input, in fixed blocks (2,048
+   tokens on Qwen, 1,792 on DeepSeek). Prompts under the block size are not cached.
+2. **Night window.** ×0.4 / ×0.5 on Qwen 3.8 and DeepSeek v4, 15:00–01:00 CET.
+3. **Model choice, judged on input and cache rates**, not output. On real traffic
+   deepseek-v4.1-flash is the value pick among the mid-priced models; GLM the least.
 
 ## Gotchas we hit (so you don't have to)
 
@@ -154,21 +184,31 @@ Europe at a discount.
   first measurement pass 25–33% low before we caught it.
 - **The quota API exposes only a percentage** (full precision) plus reset time.
   Credits = pct × plan size; it matches the console's absolute figure exactly.
+- **Never measure while the plan is in use.** Every probe reads the difference between
+  two ledger readings, so anyone else's requests in that interval land in the
+  measurement. `probe.py` now waits for a quiet ledger before starting and flags calls
+  that cost far more or less than the model's known rates predict.
 - **The gateway injects a per-model preamble** (~27–90 tokens) into every prompt.
+- **The public API's cache prices are hard to pin down.** The Singapore price table
+  prints no cache-hit price ("see console"); we used Alibaba's published cache-hit
+  ratios per model family, which the plan's measured cache rates match.
 - **Video/image models settle asynchronously** and cost far more; we did not measure
   them.
 - **ToS**: the plan is for interactive use in coding agents; scripted bulk probing is
-  technically outside it — keep volume modest (our whole study cost ~0.4% of a Lite
-  month).
+  technically outside it — keep volume modest (our whole study cost well under 1% of a
+  Lite month).
 
 ## Reproduce it
 
 ```bash
 python3 probe.py probe --models qwen3.8-flash,deepseek-v4.1-flash-1214 \
-    --plan-credits 20000 --budget-credits 6     # sentinels, ~2 credits
-python3 probe.py report                          # markdown table
+    --plan-credits 20000 --budget-credits 6     # sentinels, ~2 credits; plan must be idle
+python3 probe.py report                          # markdown rate table
+python3 estimate.py                              # real agent mix -> API $ per 10,000 credits
+python3 estimate.py --fresh 20000 --cached 0 --out 2000 --credits 45000 --plan-tier essential
 ```
 
 Details in the [README](../README.md). The workbook
 [`results/token-plan-costs.xlsx`](../results/token-plan-costs.xlsx) holds the same data
-with official list prices and public benchmark scores for reference.
+plus a **Workload** sheet where you can edit the token mix and see plan credits and
+public-API dollars per model, day and night.

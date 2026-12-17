@@ -1528,5 +1528,232 @@
       "p_out": 822.237000000024,
       "p_cache": 4.361999999994629
     }
+  },
+  {
+    "ts": "2026-12-18T06:25:19+08:00",
+    "model": "qwen3.8-flash",
+    "window": "night",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.1339465511999982,
+    "n_calls": 3,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-18T06:24:01+08:00",
+        "window": "night",
+        "in": 50,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.04607725999999923,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-18T06:24:29+08:00",
+        "window": "night",
+        "in": 2224,
+        "out": 3,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.07341478639996679,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-18T06:24:54+08:00",
+        "window": "night",
+        "in": 176,
+        "out": 3,
+        "cache_read": 2048,
+        "thinking": false,
+        "credits": 0.014454504800032186,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "p_in": 32.860399999984914,
+      "p_out": 111.08559999999996,
+      "p_cache": 4.071200000017012
+    }
+  },
+  {
+    "ts": "2026-12-18T06:27:53+08:00",
+    "model": "qwen3.8-max",
+    "window": "night",
+    "status": "polluted",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 8.963987643599985,
+    "n_calls": 3,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-18T06:25:37+08:00",
+        "window": "night",
+        "in": 37,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 7.73676453399999,
+        "stop": "max_tokens",
+        "stable": true,
+        "suspect": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-18T06:27:02+08:00",
+        "window": "night",
+        "in": 2222,
+        "out": 3,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 1.070479292400034,
+        "stop": "end_turn",
+        "stable": true,
+        "suspect": false
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-18T06:27:27+08:00",
+        "window": "night",
+        "in": 46,
+        "out": 3,
+        "cache_read": 2176,
+        "thinking": false,
+        "credits": 0.15674381719996133,
+        "stop": "end_turn",
+        "stable": true,
+        "suspect": false
+      }
+    ],
+    "rates": {},
+    "note": "output call absorbed ~7.2 credits of concurrent plan usage by someone else; rates withdrawn"
+  },
+  {
+    "ts": "2026-12-18T06:29:34+08:00",
+    "model": "qwen4-max",
+    "window": "night",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 4.081087199999945,
+    "n_calls": 3,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-18T06:28:12+08:00",
+        "window": "night",
+        "in": 48,
+        "out": 400,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 1.360944000000086,
+        "stop": "max_tokens",
+        "stable": true
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-18T06:28:42+08:00",
+        "window": "night",
+        "in": 2208,
+        "out": 4,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 2.42090999999986,
+        "stop": "end_turn",
+        "stable": true
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-18T06:29:07+08:00",
+        "window": "night",
+        "in": 160,
+        "out": 4,
+        "cache_read": 2048,
+        "thinking": false,
+        "credits": 0.29923319999999864,
+        "stop": "end_turn",
+        "stable": true
+      }
+    ],
+    "rates": {
+      "p_in": 1090.4999999999343,
+      "p_out": 3271.500000000223,
+      "p_cache": 54.52500000000405
+    }
+  },
+  {
+    "ts": "2026-12-18T06:35:13+08:00",
+    "model": "qwen3.8-max",
+    "window": "night",
+    "status": "busy",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 0.0,
+    "n_calls": 0,
+    "calls": [],
+    "rates": {}
+  },
+  {
+    "ts": "2026-12-18T06:37:08+08:00",
+    "model": "qwen4-max",
+    "window": "night",
+    "status": "ok",
+    "protocol": 2,
+    "plan_credits": 20000,
+    "credits_burned": 3.390800699999974,
+    "n_calls": 3,
+    "calls": [
+      {
+        "shape": "out",
+        "ts": "2026-12-18T06:35:48+08:00",
+        "window": "night",
+        "in": 48,
+        "out": 179,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 0.6379424999999883,
+        "stop": "end_turn",
+        "stable": true,
+        "suspect": false
+      },
+      {
+        "shape": "in_fresh",
+        "ts": "2026-12-18T06:36:15+08:00",
+        "window": "night",
+        "in": 2223,
+        "out": 4,
+        "cache_read": 0,
+        "thinking": false,
+        "credits": 2.437267500000062,
+        "stop": "end_turn",
+        "stable": true,
+        "suspect": false
+      },
+      {
+        "shape": "in_repeat",
+        "ts": "2026-12-18T06:36:42+08:00",
+        "window": "night",
+        "in": 175,
+        "out": 4,
+        "cache_read": 2048,
+        "thinking": false,
+        "credits": 0.3155906999999236,
+        "stop": "end_turn",
+        "stable": true,
+        "suspect": false
+      }
+    ],
+    "rates": {
+      "p_in": 1090.5000000000266,
+      "p_out": 3271.4999999999277,
+      "p_cache": 54.52499999996057
+    }
   }
 ]
