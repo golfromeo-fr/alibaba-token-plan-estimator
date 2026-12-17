@@ -182,6 +182,13 @@ deepseek-v4.1-flash-1214 (49.8–50.0%).
 - **The ledger lags ~7 s.** A call's cost posts as one lump sum ~7 s after the call
   returns. Reading the ledger immediately after a call undercounts it — this biased our
   first measurement pass 25–33% low before we caught it.
+- **The console cannot see Token Plan traffic.** Alibaba's model telemetry — the web
+  console's usage pages and the CLI's `bl monitor overview` / `bl usage stats` — only
+  records ordinary-key model API calls. Verified on an account with heavy plan traffic:
+  the telemetry showed exactly our 18 ordinary-key probe calls (9,391 tokens, matching
+  the free-tier drop to the token) and none of the ~900 credits spent through the
+  sk-sp- gateway. Token Plan consumption exists only as the single aggregate percentage
+  in the plan ledger.
 - **The quota API exposes only a percentage** (full precision) plus reset time.
   Credits = pct × plan size; it matches the console's absolute figure exactly.
 - **Never measure while the plan is in use.** Every probe reads the difference between
