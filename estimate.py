@@ -22,9 +22,13 @@ Usage:
 import argparse
 import json
 import statistics
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import probe  # noqa: E402  (same directory: results loader, plan tiers)
+
 CLASSES = ("p_in", "p_cache", "p_out")       # fresh input, cached input, output
 
 # Tokens per call (fresh input, cached input, output incl. reasoning).
@@ -42,7 +46,7 @@ PRESETS = {
 def plan_rates():
     """model -> window -> class -> median measured credits per 1M tokens."""
     acc = {}
-    for e in probe_load_results():
+    for e in probe.load_results():
         if e.get("protocol") != 2 or not e.get("rates"):
             continue
         window = acc.setdefault(e["model"], {}).setdefault(e["window"], {})
@@ -51,13 +55,6 @@ def plan_rates():
                 window.setdefault(k, []).append(e["rates"][k])
     return {m: {w: {k: statistics.median(v) for k, v in d.items()}
                 for w, d in ws.items()} for m, ws in acc.items()}
-
-
-def probe_load_results():
-    import sys
-    sys.path.insert(0, str(HERE))
-    import probe
-    return probe.load_results()
 
 
 def rate(rates, model, cls, window, mult, derived):
@@ -86,27 +83,35 @@ def main():
     ap.add_argument("--calls", type=int, default=1, help="number of calls in the workload")
     ap.add_argument("--credits", type=float, default=10000,
                     help="credit budget to convert into API dollars (default: 10,000)")
-    ap.add_argument("--plan-tier", default="lite",
-                    help="lite, essential, standard or pro: sets the face value of a credit")
+    ap.add_argument("--plan-tier", choices=sorted(probe.PLAN_TIERS), default="lite",
+                    help="plan tier: sets the face value of a credit")
     ap.add_argument("--plan-credits", type=float, help="plan size in credits (overrides the tier)")
     ap.add_argument("--plan-price", type=float, help="plan price in USD (overrides the tier)")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
-
-    import sys
-    sys.path.insert(0, str(HERE))
-    import probe
 
     mix = [PRESETS[args.preset][0], PRESETS[args.preset][1], PRESETS[args.preset][2]]
     for i, flag in enumerate((args.fresh, args.cached, args.out)):
         if flag is not None:
             mix[i] = flag
     calls = args.calls
+    if calls < 1:
+        raise SystemExit("--calls must be at least 1")
+    if any(t < 0 for t in mix):
+        raise SystemExit("token counts must not be negative")
     tokens = [t * calls for t in mix]
+    if sum(tokens) <= 0:
+        raise SystemExit("the workload has no tokens: give a positive --fresh/--cached/--out mix")
+    if args.credits <= 0:
+        raise SystemExit("--credits must be positive")
 
     tiers = probe.PLAN_TIERS
-    plan_credits = args.plan_credits or tiers[args.plan_tier]["credits"]
-    plan_price = args.plan_price or tiers[args.plan_tier]["price_usd"]
+    plan_credits = (args.plan_credits if args.plan_credits is not None
+                    else tiers[args.plan_tier]["credits"])
+    plan_price = (args.plan_price if args.plan_price is not None
+                  else tiers[args.plan_tier]["price_usd"])
+    if plan_credits <= 0 or plan_price <= 0:
+        raise SystemExit("--plan-credits and --plan-price must be positive")
     face = plan_price / plan_credits
 
     api = json.loads((HERE / "prices.json").read_text())["models"]
@@ -136,6 +141,8 @@ def main():
             cr = {c: tokens[i] * r[c] / 1e6 for i, c in enumerate(CLASSES)}
             usd = {c: tokens[i] * api_px[c] / 1e6 for i, c in enumerate(CLASSES)}
             credits, dollars = sum(cr.values()), sum(usd.values())
+            if credits <= 0 or dollars <= 0:
+                continue
             rows.append({
                 "model": model, "window": window,
                 "credits": credits, "api_usd": dollars,

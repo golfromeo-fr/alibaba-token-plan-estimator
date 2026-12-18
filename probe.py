@@ -26,6 +26,7 @@ Usage:
 """
 
 import argparse
+import http.client
 import json
 import os
 import random
@@ -100,12 +101,42 @@ def window_name():
     return "night" if is_night() else "day"
 
 
+def seconds_to_boundary(when=None):
+    """Seconds until the next day/night pricing boundary (08:00 or 22:00 UTC+8)."""
+    now = when or datetime.now(CN_TZ)
+    midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    upcoming = [midnight.replace(hour=h) + timedelta(days=d)
+                for d in (0, 1) for h in (NIGHT_END, NIGHT_START)]
+    return (min(t for t in upcoming if t > now) - now).total_seconds()
+
+
+WINDOW_MARGIN_S = 300.0   # sessions run up to ~2.5 min; 5 min keeps one clean window
+
+
+def wait_for_window_margin(margin_s=None):
+    """Wait out a day/night boundary too close to start a session inside one window.
+
+    A session's calls are solved together: if it crossed 22:00 or 08:00 UTC+8 the
+    rates would mix day and night, so never start within the margin of a boundary.
+    """
+    margin = WINDOW_MARGIN_S if margin_s is None else margin_s
+    while True:
+        wait = seconds_to_boundary()
+        if wait > margin:
+            return
+        print(f"  waiting {wait:.0f}s for the next pricing window to start "
+              f"(a session must not cross the day/night boundary)", flush=True)
+        time.sleep(wait + 2)
+
+
 def bl_json(args, key, timeout=180):
     """Run a bl CLI command; return the JSON object in its output that has `key`.
 
     bl may print other JSON objects (e.g. an update notice) next to the result,
     so the output is scanned for consecutive JSON values instead of parsed whole.
     """
+    if not os.path.exists(BL_BIN):
+        raise RuntimeError(f"bl CLI not found at {BL_BIN!r} (install: npm i -g bailian-cli)")
     cmd = [BL_BIN] + list(args) + ["--output", "json", "--quiet"]
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
@@ -139,7 +170,11 @@ def quota_pct_used():
     for attempt in range(3):
         try:
             data = bl_json(["usage", "token-plan"], "per1MonthPercentage", timeout=60)
-            return float(data["per1MonthPercentage"])
+            try:
+                return float(data["per1MonthPercentage"])
+            except (TypeError, ValueError):
+                raise RuntimeError("bl usage token-plan gave a non-numeric "
+                                   f"per1MonthPercentage: {data['per1MonthPercentage']!r}")
         except RuntimeError:
             if attempt == 2:
                 raise
@@ -225,9 +260,18 @@ def plan_chat(model, prompt, max_tokens):
                                      data=json.dumps(payload).encode(), headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=180) as resp:
-                return json.loads(resp.read())
+                raw = resp.read()
         except urllib.error.HTTPError as e:
-            raise GatewayError(f"plan chat failed (HTTP {e.code}): {e.read().decode()[:300]}")
+            raise GatewayError(f"plan chat failed (HTTP {e.code}): "
+                               f"{e.read().decode(errors='replace')[:300]}")
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
+            # network error, timeout or truncated response: one bad call stays a
+            # failed call instead of aborting the rest of the run
+            raise GatewayError(f"plan chat failed ({type(e).__name__}): {e}")
+        try:
+            return json.loads(raw)
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
+            raise GatewayError(f"plan chat returned invalid JSON: {e}")
 
     try:
         data = post({**body, "thinking": {"type": "disabled"}})
@@ -251,8 +295,9 @@ def probe_model(model_id, plan_credits, budget_left, args):
       in_repeat x1: the same prompt again; whatever the gateway serves from
                      its prompt cache is billed at a third, lower rate
     """
-    print(f"\n=== {model_id} [{window_name()} window] ===")
+    wait_for_window_margin()
     window = window_name()
+    print(f"\n=== {model_id} [{window} window] ===")
     pct, stable = ledger_settle(args.idle)
     if not stable:
         print("  ! ledger kept moving: the plan is in use elsewhere, so no calls "
@@ -276,7 +321,7 @@ def probe_model(model_id, plan_credits, budget_left, args):
         except RuntimeError as e:
             print(f"  {shape}: call failed: {e}")
             if not calls:
-                return entry_failure(model_id, window_name(), plan_credits, str(e))
+                return entry_failure(model_id, window, plan_credits, str(e))
             status = "partial"
             break
         after, stable = ledger_settle(args.settle)
@@ -311,7 +356,17 @@ def probe_model(model_id, plan_credits, budget_left, args):
             status = "budget_stop"
             break
 
-    rates = solve_rates(calls)
+    call_windows = {c["window"] for c in calls}
+    if len(call_windows) > 1:
+        print("  ! calls crossed the day/night boundary: rates discarded "
+              "(day and night are never mixed)")
+        rates, status = {}, "straddled"
+    else:
+        rates = solve_rates(calls)
+        if call_windows:
+            window = next(iter(call_windows))
+        if not rates and status == "ok":
+            status = "no_rates"
     if rates:
         label = {"p_in": "input", "p_out": "output", "p_cache": "cached input",
                  "p_out_only": "output (input not measured)"}
@@ -322,11 +377,11 @@ def probe_model(model_id, plan_credits, budget_left, args):
     return {
         "ts": now_iso(),
         "model": model_id,
-        "window": window_name(),
+        "window": window,
         "status": status,
         "protocol": 2,
         "plan_credits": plan_credits,
-        "credits_burned": sum(c["credits"] for c in calls),
+        "credits_burned": sum(max(c["credits"], 0.0) for c in calls),
         "n_calls": len(calls),
         "calls": calls,
         "rates": rates,
@@ -398,7 +453,11 @@ def solve_rates(calls):
                 and not c.get("suspect")]
 
     rates = {}
-    out = settled("out")
+    # An 'out' replicate only counts if it hit the output cap: a call that
+    # stopped early has a different token mix, so its cost cannot be averaged
+    # with the full-length replicates.
+    out = [c for c in settled("out")
+           if c["out"] > 0 and c["in"] > 0 and c.get("stop") == "max_tokens"]
     if not out:
         return rates
     o = out[0]
@@ -406,19 +465,24 @@ def solve_rates(calls):
     if len(out) > 1:
         spread = max(c["credits"] for c in out) - min(c["credits"] for c in out)
         rates["out_spread_pct"] = spread / c_out * 100
-    fresh = settled("in_fresh")
+    fresh = [c for c in settled("in_fresh") if c["in"] > 0]
     if not fresh:
         rates["p_out_only"] = c_out / o["out"] * 1e6
         return rates
     f = fresh[0]
     det = o["out"] * f["in"] - o["in"] * f["out"]
+    if det == 0:
+        rates["p_out_only"] = c_out / o["out"] * 1e6
+        return rates
     p_out = (c_out * f["in"] - f["credits"] * o["in"]) / det
     p_in = (c_out - p_out * o["out"]) / o["in"]
     rates["p_in"], rates["p_out"] = p_in * 1e6, p_out * 1e6
     rep = settled("in_repeat")
     if rep and rep[0]["cache_read"]:
         r = rep[0]
-        rates["p_cache"] = (r["credits"] - p_out * r["out"] - p_in * r["in"]) / r["cache_read"] * 1e6
+        p_cache = (r["credits"] - p_out * r["out"] - p_in * r["in"]) / r["cache_read"] * 1e6
+        if p_cache > 0:      # <= 0 means the repeat call's cost did not settle in time
+            rates["p_cache"] = p_cache
     return rates
 
 
@@ -431,9 +495,14 @@ def entry_failure(model_id, window, plan_credits, error):
 def load_results():
     if RESULTS_FILE.exists():
         try:
-            return json.loads(RESULTS_FILE.read_text())
-        except json.JSONDecodeError:
-            print(f"warning: could not parse {RESULTS_FILE}, starting fresh")
+            data = json.loads(RESULTS_FILE.read_text())
+        except json.JSONDecodeError as e:
+            # never overwrite history or publish a placeholder on a corrupt file
+            raise SystemExit(f"cannot parse {RESULTS_FILE}: {e} - fix or remove it "
+                             f"before continuing")
+        if not isinstance(data, list):
+            raise SystemExit(f"{RESULTS_FILE} is not a JSON list of results")
+        return data
     return []
 
 
@@ -451,10 +520,16 @@ def cmd_probe(args):
     by_id = {m["id"]: m for m in models_meta}
     ids = args.models.split(",") if args.models else [m["id"] for m in models_meta]
 
-    plan_credits = args.plan_credits or (
-        PLAN_TIERS[args.plan_tier]["credits"] if args.plan_tier else None)
-    if not plan_credits:
-        raise SystemExit("--plan-tier or --plan-credits is required "
+    if args.replicates < 1:
+        raise SystemExit("--replicates must be at least 1")
+    if args.plan_credits is not None:
+        plan_credits = args.plan_credits
+    elif args.plan_tier:
+        plan_credits = PLAN_TIERS[args.plan_tier]["credits"]
+    else:
+        plan_credits = None
+    if not plan_credits or plan_credits <= 0:
+        raise SystemExit("--plan-credits (positive) or --plan-tier is required "
                          "(converts the quota % into credits)")
 
     budget_left = args.budget_credits

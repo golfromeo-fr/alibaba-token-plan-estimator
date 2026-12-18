@@ -23,7 +23,7 @@ CET, ×0.4 on Qwen 3.8 and ×0.5 on DeepSeek v4, verified on the account.
 |---|---:|---:|---:|---:|
 | qwen4-35b-a3b ² | **261.7** | 43.6 | 2.2 | 1.00× |
 | qwen3.8-flash | 277.7 | 82.2 | 10.2 | 1.06× |
-| deepseek-v4.1-flash-1017 / -1214 | 822.2 | 205.7 | 4.4 | 3.14× |
+| deepseek-v4.1-flash-1017 / -1214 ³ | 822.2 | 205.7 | 4.4 | 3.14× |
 | deepseek-v4-pro-0813 | 2,774.2 | 924.7 | 92.5 † | 10.60× |
 | glm-5.3 / glm-5.4 ¹ | 2,877 | 822 | 164 † | 11.0× |
 | qwen4-max | 3,271.5 | 1,090.5 | 54.5 | 12.50× |
@@ -31,7 +31,8 @@ CET, ×0.4 on Qwen 3.8 and ×0.5 on DeepSeek v4, verified on the account.
 
 ¹ GLM cannot switch thinking off on this gateway; its output rate includes thinking
 tokens. ² on the plan gateway since ~2026-12-18; help page not yet updated; no
-documented night discount.
+documented night discount. ³ cached input measured on -1214 only; -1017 has no
+cache measurement (see FINDINGS for its projected 4.1 †).
 
 **Real traffic is almost all input.** In ~3,400 real coding-agent calls, 91% of tokens
 were cache reads and 0.3% output. On that mix a call costs 0.97 credits on

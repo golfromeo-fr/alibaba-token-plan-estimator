@@ -15,10 +15,13 @@ if [ "${1:-}" != "--report-only" ]; then
     python3 probe.py probe --models qwen3.8-flash,deepseek-v4.1-flash-1214 \
         --plan-credits 20000 --budget-credits 6 || echo "probe exited non-zero"
 fi
-if python3 probe.py report > results/REPORT.md.tmp 2>&1; then
+if python3 probe.py report > results/REPORT.md.tmp 2> results/REPORT.stderr.tmp; then
     mv results/REPORT.md.tmp results/REPORT.md
+    rm -f results/REPORT.stderr.tmp
     echo "report written to results/REPORT.md"
 else
-    echo "report FAILED:"; cat results/REPORT.md.tmp; rm -f results/REPORT.md.tmp
+    echo "report FAILED:"
+    cat results/REPORT.md.tmp results/REPORT.stderr.tmp 2>/dev/null
+    rm -f results/REPORT.md.tmp results/REPORT.stderr.tmp
 fi
 echo "=== $(date '+%Y-%m-%d %H:%M:%S %Z') run end ==="
