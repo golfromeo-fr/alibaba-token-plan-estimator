@@ -15,27 +15,30 @@ behaviours Alibaba doesn't document. **Read the full report:
 
 ## Headline numbers
 
-Credits per 1M tokens, day rates. Cached input is measured on three models († = the
+Credits per 1M tokens, day rates. Cached input is measured on four models († = the
 public API's cache-hit ratio applied to the measured input rate). Night = 15:00–01:00
 CET, ×0.4 on Qwen 3.8 and ×0.5 on DeepSeek v4, verified on the account.
 
 | Model | Output | Input | Cached input | rel (output) |
 |---|---:|---:|---:|---:|
-| qwen3.8-flash | **277.7** | 82.2 | 10.2 | 1.00× |
-| deepseek-v4.1-flash-1017 / -1214 | 822.2 | 205.7 | 4.4 | 2.96× |
-| deepseek-v4-pro-0813 | 2,774.2 | 924.7 | 92.5 † | 9.99× |
-| glm-5.3 / glm-5.4 ¹ | 2,877 | 822 | 164 † | 10.4× |
-| qwen4-max | 3,271.5 | 1,090.5 | 54.5 | 11.78× |
-| qwen3.8-max | 3,599.4 | 1,199.6 | 150 † | 12.96× |
+| qwen4-35b-a3b ² | **261.7** | 43.6 | 2.2 | 1.00× |
+| qwen3.8-flash | 277.7 | 82.2 | 10.2 | 1.06× |
+| deepseek-v4.1-flash-1017 / -1214 | 822.2 | 205.7 | 4.4 | 3.14× |
+| deepseek-v4-pro-0813 | 2,774.2 | 924.7 | 92.5 † | 10.60× |
+| glm-5.3 / glm-5.4 ¹ | 2,877 | 822 | 164 † | 11.0× |
+| qwen4-max | 3,271.5 | 1,090.5 | 54.5 | 12.50× |
+| qwen3.8-max | 3,599.4 | 1,199.6 | 150 † | 13.75× |
 
 ¹ GLM cannot switch thinking off on this gateway; its output rate includes thinking
-tokens.
+tokens. ² on the plan gateway since ~2026-12-18; help page not yet updated; no
+documented night discount.
 
 **Real traffic is almost all input.** In ~3,400 real coding-agent calls, 91% of tokens
-were cache reads and 0.3% output. On that mix a call costs 2.5 credits on
-qwen3.8-flash, 3.6 on deepseek-v4.1-flash, 23 on qwen4-max and 37 on qwen3.8-max, and
-10,000 credits are worth $13.76–18.27 of public API calls by day (up to $45.69 at
-night). `estimate.py` computes this for your own mix, plan size and budget.
+were cache reads and 0.3% output. On that mix a call costs 0.97 credits on
+qwen4-35b-a3b, 2.5 on qwen3.8-flash, 3.6 on deepseek-v4.1-flash, 23 on qwen4-max and
+37 on qwen3.8-max, and 10,000 credits are worth $13.76–18.27 of public API calls by
+day (up to $45.69 at night). `estimate.py` computes this for your own mix, plan size
+and budget.
 
 Other findings: the plan applies **one exchange rate per model to every token class**
 (one credit ≈ $0.0015 of list price, ~5× face value); billing is **deterministic** to
