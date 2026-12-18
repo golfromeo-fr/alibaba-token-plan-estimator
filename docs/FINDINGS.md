@@ -38,19 +38,25 @@ served from its prompt cache on a repeated prompt. Day = 08:00–22:00 UTC+8, ni
 
 | Model | Output (day) | Input (day) | Cached input (day) | rel (output) |
 |---|---:|---:|---:|---:|
-| qwen3.8-flash | **277.7** | 82.2 | 10.2 (12.4% of input) | 1.00× |
-| deepseek-v4.1-flash-1017 | 822.2 | 205.7 | 4.1 † (2%) | 2.96× |
-| deepseek-v4.1-flash-1214 | 822.2 | 205.7 | 4.4 (2.1%) | 2.96× |
-| deepseek-v4-pro-0813 | 2,774.2 | 924.7 | 92.5 † (10%) | 9.99× |
-| glm-5.3 ¹ | 2,876.7 | 822.2 | 164.4 † (20%) | 10.36× |
-| glm-5.4 ¹ | 2,878.9 | 821.5 | 164.3 † (20%) | 10.37× |
-| qwen4-max | 3,271.5 | 1,090.5 | 54.5 (5.0%) | 11.78× |
-| qwen3.8-max | 3,599.4 | 1,199.6 | 150.0 † (12.5%) | 12.96× |
+| qwen4-35b-a3b ² | **261.7** | 43.6 | 2.2 (5.0% of input) | 1.00× |
+| qwen3.8-flash | 277.7 | 82.2 | 10.2 (12.4% of input) | 1.06× |
+| deepseek-v4.1-flash-1017 | 822.2 | 205.7 | 4.1 † (2%) | 3.14× |
+| deepseek-v4.1-flash-1214 | 822.2 | 205.7 | 4.4 (2.1%) | 3.14× |
+| deepseek-v4-pro-0813 | 2,774.2 | 924.7 | 92.5 † (10%) | 10.60× |
+| glm-5.3 ¹ | 2,876.7 | 822.2 | 164.4 † (20%) | 10.99× |
+| glm-5.4 ¹ | 2,878.9 | 821.5 | 164.3 † (20%) | 11.00× |
+| qwen4-max | 3,271.5 | 1,090.5 | 54.5 (5.0%) | 12.50× |
+| qwen3.8-max | 3,599.4 | 1,199.6 | 150.0 † (12.5%) | 13.75× |
 
+² qwen4-35b-a3b (the open-source Qwen4 35B MoE) is callable on the plan gateway since
+~2026-12-18, though the help page does not list it yet. It is the cheapest model on the
+plan by a wide margin — input 1.9× cheaper than flash, and 13.75× cheaper than
+qwen3.8-max. Its cache block is 2,560 tokens (vs 2,048 on Qwen 3.8, 1,792 on DeepSeek).
+No night discount is documented for it; night = day until measured otherwise.
 † Cached rate not yet measured on the plan: the public API's published cache-hit
 ratio applied to the measured input rate. Where it *has* been measured (flash,
-deepseek-v4.1-flash-1214, qwen4-max) the plan matches the public ratio to within a
-tenth of a percent.
+deepseek-v4.1-flash-1214, qwen4-max, qwen4-35b-a3b) the plan matches the public ratio
+to within a tenth of a percent.
 ¹ GLM cannot run thinking-off on this gateway (HTTP 400 "enable_thinking ...
 restricted to True"), so its output rate includes thinking tokens.
 
@@ -77,7 +83,8 @@ What one such call costs on the plan, and where the credits go:
 
 | Model | Day | Night | Fresh / cached / output share of the bill | Calls per 20,000 credits (day / night) |
 |---|---:|---:|---|---|
-| qwen3.8-flash | **2.51** | **1.00** | 42% / 53% / 5% | 7,970 / 20,000 |
+| **qwen4-35b-a3b** | **0.97** | **0.97** | 57% / 30% / 13% | 20,600 / 20,600 |
+| qwen3.8-flash | 2.51 | 1.00 | 42% / 53% / 5% | 7,970 / 20,000 |
 | deepseek-v4.1-flash-1017 | 3.55 | 1.77 | 74% / 15% / 11% | 5,630 / 11,300 |
 | deepseek-v4.1-flash-1214 | 3.58 | 1.79 | 73% / 16% / 11% | 5,590 / 11,170 |
 | qwen4-max | 22.57 | 22.57 | 61% / 32% / 7% | 890 / 890 |
@@ -87,7 +94,10 @@ What one such call costs on the plan, and where the credits go:
 
 This reorders the models compared with the output-only view:
 
-- **deepseek-v4.1-flash is only 1.4× flash** on real traffic (2.96× on output):
+- **qwen4-35b-a3b is the budget king**: 0.97 credits per real agent call, 2.6× cheaper
+  than flash and 37× cheaper than qwen3.8-max, day and night. Whether its quality fits
+  your task is the open question (public benchmarks score it below the 3.8 generation).
+- **deepseek-v4.1-flash is only 1.4× flash** on real traffic (3.14× on output):
   its cached tokens cost 2% of fresh input, the lowest of any model here.
 - **qwen4-max drops below deepseek-v4-pro** (9.0× vs 10.0× flash) because its cache
   ratio is 5% against DeepSeek Pro's 10%.
@@ -112,12 +122,11 @@ scope; peak by day, off-peak at night where the public API has it):
 
 | Model | API $ per 10,000 credits — day | — night | × face value (day) |
 |---|---:|---:|---:|
-| qwen3.8-flash | $18.27 | **$45.69** | 6.1× |
-| deepseek-v4.1-flash-1017 † | $14.58 | $14.58 | 4.9× |
-| deepseek-v4.1-flash-1214 | $14.45 | $14.49 | 4.8× |
+| qwen4-max / qwen4-35b-a3b | $13.76 | = day / **$13.76** | 4.6× |
 | deepseek-v4-pro-0813 † | $14.27 | $14.27 | 4.8× |
+| deepseek-v4.1-flash (1017/1214) | $14.45–14.58 | $14.45–14.49 | 4.8× |
 | glm-5.3 / glm-5.4 † | $16.95 | $16.95 | 5.7× |
-| qwen4-max | $13.76 | $13.76 | 4.6× |
+| qwen3.8-flash | $18.27 | **$45.69** | 6.1× |
 | qwen3.8-max † | $16.67 | **$41.68** | 5.6× |
 
 10,000 credits cost **$3.00 at face value** on Lite ($6 / 20,000, VAT excluded).
@@ -171,7 +180,8 @@ deepseek-v4.1-flash-1214 (49.8–50.0%).
    tokens on Qwen, 1,792 on DeepSeek). Prompts under the block size are not cached.
 2. **Night window.** ×0.4 / ×0.5 on Qwen 3.8 and DeepSeek v4, 15:00–01:00 CET.
 3. **Model choice, judged on input and cache rates**, not output. On real traffic
-   deepseek-v4.1-flash is the value pick among the mid-priced models; GLM the least.
+   qwen4-35b-a3b is the budget pick (0.97 credits/call, pending a quality check),
+   deepseek-v4.1-flash the value pick among the mid-priced models; GLM the least.
 
 ## Gotchas we hit (so you don't have to)
 
